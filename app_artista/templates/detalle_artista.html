@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ artista.nombre }} | Melodías{% endblock %}
+
+{% block contenido %}
+<div class="row g-5">
+    <!-- Información del artista -->
+    <div class="col-lg-4">
+        <div class="card shadow-sm text-center">
+            {% if artista.foto_artista %}
+                <img src="{{ artista.foto_artista.url }}" class="card-img-top rounded-circle mt-3" style="height: 180px; object-fit: cover;" alt="Foto de {{ artista.nombre }}">
+            {% else %}
+                <div class="rounded-circle mx-auto mt-3 d-flex align-items-center justify-content-center bg-light" style="width: 180px; height: 180px;">
+                    <i class="bi bi-person-circle" style="font-size: 5rem; color: #6c757d;"></i>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h3>{{ artista.nombre }}</h3>
+                <p class="text-muted"><strong>Nacionalidad:</strong> {{ artista.nacionalidad }}</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'app_artista:editar_artista' artista.id %}" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <a href="{% url 'app_artista:borrar_artista' artista.id %}" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Borrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canciones -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="bi bi-music-note-list"></i> Canciones</h4>
+            </div>
+            <div class="card-body">
+                {% if artista.canciones.all %}
+                <ul class="list-group">
+                    {% for cancion in artista.canciones.all %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ cancion.titulo }}
+                        <span class="badge bg-secondary rounded-pill">{{ forloop.counter }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="alert alert-light text-center mb-0">
+                    <i class="bi bi-music-note"></i> Este artista no tiene canciones registradas.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

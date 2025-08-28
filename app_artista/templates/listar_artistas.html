@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block titulo %}Artistas | Melodías{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-white">Artistas Registrados</h2>
+    <a href="{% url 'app_artista:crear_artista' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Agregar Artista
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for artista in artistas %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+            {% if artista.foto_artista %}
+                <img src="{{ artista.foto_artista.url }}" class="card-img-top artist-img" alt="Foto de {{ artista.nombre }}">
+            {% else %}
+                <div class="card-img-top d-flex align-items-center justify-content-center bg-light artist-img">
+                    <i class="bi bi-person-fill" style="font-size: 5rem; color: #6c757d;"></i>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ artista.nombre }}</h5>
+                <p class="card-text text-muted"><i class="bi bi-globe"></i> {{ artista.nacionalidad }}</p>
+                <a href="{% url 'app_artista:detalle_artista' artista.id %}" class="btn btn-outline-primary w-100">
+                    Ver Detalles
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <i class="bi bi-emoji-frown"></i> No hay artistas registrados.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
